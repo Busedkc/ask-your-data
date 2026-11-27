@@ -1,0 +1,20 @@
+# Gizli bilgiler — asla commit'lenmez
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Üretilen veritabanı
+*.db
+*.sqlite
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editör / sistem
+.vscode/
+.idea/
+.DS_Store
