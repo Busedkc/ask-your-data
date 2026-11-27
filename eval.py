@@ -56,6 +56,10 @@ TEST_SETI = [
     ("En çok sipariş veren 5 müşteri kim? (sipariş sayısına göre)",
      """SELECT m.musteri_adi, COUNT(*) FROM satislar s JOIN musteriler m USING(musteri_id)
         GROUP BY m.musteri_id ORDER BY 2 DESC LIMIT 5"""),
+    # Belirsiz terim: "ürün alan kişi" müşteridir, satış temsilcisi değil
+    ("2026 yılında en fazla ürün alan kişi kim?",
+     """SELECT m.musteri_adi, SUM(s.miktar_metre) FROM satislar s JOIN musteriler m USING(musteri_id)
+        WHERE strftime('%Y', s.tarih) = '2026' GROUP BY m.musteri_id ORDER BY 2 DESC LIMIT 1"""),
     ("2026 cirosu 2025'e göre yüzde kaç değişti?",
      """SELECT (SUM(CASE WHEN tarih LIKE '2026%' THEN tutar_tl END)
               / SUM(CASE WHEN tarih LIKE '2025%' THEN tutar_tl END) - 1) * 100 FROM satislar"""),

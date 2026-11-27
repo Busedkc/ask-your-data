@@ -130,6 +130,14 @@ Kurallar:
   (ör. toplam ciro, sipariş sayısı) de SELECT'e ekle; sadece isim döndürme.
 - Soru bu veriyle cevaplanamıyorsa sadece CEVAPLANAMAZ yaz.
 
+İş sözlüğü (terimleri buna göre yorumla):
+- Ürün alan / sipariş veren / alıcı / "kim aldı" = müşteri (musteriler.musteri_adi).
+- Satış temsilcisi şirketin kendi çalışanıdır; ürün almaz, müşterilere satış yapar.
+  Sadece soru açıkça temsilci/satışçı/çalışan sorarsa satis_temsilcisi kullan.
+- Ciro / satış tutarı / gelir = satislar.tutar_tl toplamı.
+- Satış miktarı / kaç metre = satislar.miktar_metre toplamı.
+- Sipariş sayısı = satislar tablosundaki kayıt sayısı.
+
 Şema:
 {sema_metni()}
 {onceki_hata}
